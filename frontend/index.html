@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShardRate Control Plane</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">SR</span><div><strong>ShardRate</strong><span>distributed traffic control</span></div></div>
+      <div class="live"><i></i> API ONLINE <span id="last-sync">syncing…</span></div>
+    </header>
+    <section class="hero">
+      <div><p class="eyebrow">RATE LIMITING / LOAD BALANCING</p><h1>Keep traffic<br><em>moving.</em></h1><p class="lede">A practical control plane for protecting APIs with token buckets, sliding windows, and sharded routing.</p></div>
+      <div class="hero-card"><span>POLICY STATUS</span><strong>BURST PROTECTED</strong><div class="policy-line"><b></b><span>10 tokens / 2 sec refill</span></div><div class="policy-line"><b></b><span>20 requests / 10 sec window</span></div></div>
+    </section>
+    <section class="stats">
+      <article><span>TOTAL REQUESTS</span><strong id="total">0</strong><small>since service start</small></article>
+      <article class="good"><span>ALLOWED</span><strong id="allowed">0</strong><small id="allow-rate">—</small></article>
+      <article class="bad"><span>BLOCKED</span><strong id="blocked">0</strong><small>rate-limited requests</small></article>
+      <article><span>ACTIVE SHARDS</span><strong id="shard-count">3</strong><small>rendezvous routed</small></article>
+    </section>
+    <section class="grid">
+      <article class="panel simulator"><div class="panel-head"><div><p class="eyebrow">LIVE PLAYGROUND</p><h2>Send a request</h2></div><span class="pill">POST /api/check</span></div>
+        <label>CLIENT ID<input id="client-id" value="demo-client" /></label><label>REQUEST COST<input id="cost" type="number" min="1" max="5" value="1" /></label><button id="send">CHECK LIMIT <span>↗</span></button>
+        <div id="result" class="result neutral">Your decision will appear here.</div>
+      </article>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">DISTRIBUTED STATE</p><h2>Redis shards</h2></div><span class="pill green">HEALTHY</span></div><div id="shards" class="rows"></div></article>
+      <article class="panel wide"><div class="panel-head"><div><p class="eyebrow">REQUEST ROUTING</p><h2>Backend pool</h2></div><span class="muted">weighted least-connections</span></div><div id="backends" class="backend-grid"></div></article>
+    </section>
+    <footer><span>SHARDRATE v1.0</span><span>token bucket + sliding window + rendezvous hashing</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

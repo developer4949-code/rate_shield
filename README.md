@@ -15,7 +15,12 @@ python -m unittest discover -s tests -v
 python server.py
 ```
 
-Then call `http://localhost:8080/health` or `http://localhost:8080/api/demo`.
+Then open `http://localhost:8080/` for the dashboard, or call
+`http://localhost:8080/health` and `http://localhost:8080/api/demo` directly.
+
+The dashboard is a small vanilla-JS frontend served by the Python backend. It
+provides a live request simulator and polls `/api/metrics` to show shard health,
+rate-limit totals, and backend routing state.
 
 The default server uses an in-memory Redis-compatible store, which makes the
 demo runnable without infrastructure. In production, replace `MemoryStore`
